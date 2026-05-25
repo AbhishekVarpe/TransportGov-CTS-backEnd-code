@@ -1,0 +1,54 @@
+my project name is Project: TranspoGov - Public Transport & Mobility 
+Governance System TranspoGov is a web-based platform designed for transport departments, municipalities, and 
+government agencies to manage public transport systems, in that project iu used the 2 different user one is citizens and othwer is system user name is user its menas admin officier and also government auditor and at the time if usrr login system if user  exist if the user id nopt exist then create an account with the help of the phone and password and auto detect the role i used the JWT base authentication decide the role and login with the help  the token and as well as encoded the password save the databasevas well as users data featch from database with the help of userDetailsService and and if user is not found the show the i handle the exception the message clear ,mestion user is not found if the usedr exists thst user have how many peermisioion to access the data if users is not access the accessibale content that time i throw the Global EXCEPTION 401 if user has permission but which time of permission then if user access non accessibale content that time 403 exception throw and in jwt there arev3 part of data 1st is header its contain the algorthms SH259 sh512 md5 more many algorithm used i used the sh512 to encoded the password and 2nd is payload payload contains the user all information its menas clims use name id mail id password adderess thats like user information and signature is used full for server private key to see the information data if anyone can change this key so data is not show 
+flow of jwt 
+user send the login request to server    
+server accept the req and check the data 
+if the data is correct
+the sewrver generate the token 
+user store this token in local storage and cookies
+and user send the this token in every request
+and server check the every time this is authenticated person or not
+this is login part
+
+and also i handle the 2.2 Citizen Registration & Profile Management  4.2 Citizen Registration & Profile Management 
+Features 
+• Registers citizens and maintains profiles. 
+• Validates identity and transport documents. 
+Entities 
+• Citizen(CitizenID, Name, DOB, Gender, Address, ContactInfo, Status) 
+• CitizenDocument(DocumentID, CitizenID, DocType 
+[IDProof/TransportCard], FileURI, UploadedDate, VerificationStatus) 8. GET /citizens/me 
+
+As a logged-in citizen, I want to view my profile so that I can see my personal information. 
+
+9. PUT /citizens/me 
+
+As a logged-in citizen, I want to update my profile so that I can keep my information accurate. 
+
+10. PATCH /citizen-documents/{documentId}/verify 
+
+As an officer, I want to verify citizen documents so that I can approve or reject document submissions. 
+
+ public enum DocumentVerificationStatus { 
+
+    PENDING, 
+
+    VERIFIED, 
+
+    REJECTED 
+
+} public enum CitizenStatus { 
+
+    ACTIVE, 
+
+    INACTIVE, 
+
+    PENDING_VERIFICATION, 
+
+    VERIFIED, 
+
+    REJECTED 
+
+1st citine data create 2 way citizens and admin create the data in server and as well as admin verify the status and approve this account 1st stage this status is pending stage 2nd stage id verified 3rd stage is REJECTED
+and user can access its self data not other person data this data only access the performing the mainly CURD opertaion
